@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balatro Database - Guia Visual e Interativo</title>
+    <meta name="description" content="Base de dados interativa de Balatro. Explore todos os Curingas, Cupons, Tarôs e Planetas com filtros em tempo real.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <button id="navDatabase" class="nav-btn active">Banco de Dados</button>
+        <button id="navSimulator" class="nav-btn">Simulador de Pontuação</button>
+    </nav>
+
+    <main>
+        <!-- DATABASE SECTION -->
+        <section id="databaseSection">
+            <header>
+                <div class="controls">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Busque por nome ou efeito (ex: X1.5 Mult)..." aria-label="Buscar item">
+                    </div>
+                    <div class="filters-group">
+                        <select id="typeFilter" aria-label="Filtrar por tipo">
+                            <option value="all">Todos os Tipos</option>
+                            <option value="Joker">Curingas (Jokers)</option>
+                            <option value="Tarot">Tarôs (Tarot)</option>
+                            <option value="Planet">Planetas (Planet)</option>
+                            <option value="Spectral">Espectrais (Spectral)</option>
+                            <option value="Voucher">Cupons (Voucher)</option>
+                            <option value="Tag">Marcas (Skip)</option>
+                            <option value="Deck">Baralhos (Decks)</option>
+                        </select>
+                        <select id="rarityFilter" aria-label="Filtrar por raridade">
+                            <option value="all">Todas as Raridades</option>
+                            <option value="Common">Comum (Common)</option>
+                            <option value="Uncommon">Incomum (Uncommon)</option>
+                            <option value="Rare">Raro (Rare)</option>
+                            <option value="Legendary">Lendário (Legendary)</option>
+                        </select>
+                        <select id="tierFilter" aria-label="Filtrar por Tier">
+                            <option value="all">Todos os Tiers</option>
+                            <option value="S">Tier S (Elite)</option>
+                            <option value="A">Tier A (Forte)</option>
+                            <option value="B">Tier B (Bom)</option>
+                            <option value="C">Tier C (Situacional)</option>
+                            <option value="D">Tier D (Fraco)</option>
+                        </select>
+                    </div>
+                    <div id="itemCount" class="item-count">Mostrando 0 de 0 itens</div>
+                    <div class="view-controls">
+                        <button id="gridBtn" class="active" title="Visualização em Grid">🔲</button>
+                        <button id="listBtn" title="Visualização em Tabela">≡</button>
+                        <button id="compactBtn" title="Visualização Compacta">🤏</button>
+                    </div>
+                </div>
+            </header>
+
+            <div id="cardGrid" class="card-grid">
+                <!-- Os cards serão inseridos aqui via JavaScript -->
+                <div class="loading">Carregando banco de dados...</div>
+            </div>
+            <div id="tableView" class="table-view hidden">
+                <table id="itemsTable">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Raridade</th>
+                            <th>Tier</th>
+                            <th>Efeito</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Linhas inseridas via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SIMULATOR SECTION -->
+        <section id="simulatorSection" class="hidden">
+            <div class="simulator-header">
+                <div class="hand-config">
+                    <div class="input-group">
+                        <label>Tipo de Mão</label>
+                        <select id="handTypeSelector"></select>
+                    </div>
+                    <div class="input-group">
+                        <label>Nível</label>
+                        <input type="number" id="handLevelInput" value="1" min="1">
+                    </div>
+                </div>
+                
+                <div class="display-container">
+                    <div id="visualScore" class="visual-score">
+                        <span class="chips">0</span>
+                        <span class="x">X</span>
+                        <span class="mult">0</span>
+                    </div>
+                    <div id="totalScore" class="total-score">Total: 0</div>
+                </div>
+            </div>
+
+            <div class="simulator-board">
+                <div class="lane">
+                    <div class="lane-header">
+                        <h3>Curingas</h3>
+                        <button id="addJokerBtn" class="add-btn">+ Adicionar</button>
+                    </div>
+                    <div id="jokerSlots" class="slots-lane" data-type="joker"></div>
+                </div>
+
+                <div class="lane">
+                    <div class="lane-header">
+                        <h3>Cartas Jogadas</h3>
+                        <button id="addPlayedBtn" class="add-btn">+ Adicionar</button>
+                    </div>
+                    <div id="playedSlots" class="slots-lane" data-type="played"></div>
+                </div>
+
+                <div class="lane">
+                    <div class="lane-header">
+                        <h3>Cartas na Mão</h3>
+                        <button id="addHandBtn" class="add-btn">+ Adicionar</button>
+                    </div>
+                    <div id="handSlots" class="slots-lane" data-type="hand"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL SELECTOR -->
+    <div id="selectionModal" class="modal hidden">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2 id="modalTitle">Selecionar Item</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </header>
+            <div class="modal-filters">
+                <input type="text" id="modalSearch" placeholder="Filtrar por nome...">
+            </div>
+            <div id="modalGrid" class="modal-grid"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="calculator.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
